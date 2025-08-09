@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="author" content="Jacob Hobzek">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/style.css" rel="stylesheet" type="text/css">
+    <title>Commission</title>
+</head>
+<body>
+ <p id="output"></p>
+ <script>
+ let total = 0;
+ let input;
+ 
+ while (true) {
+input = prompt("Enter the dollar amount for your sales a single sale at a time. Enter 'Done' when finished")
+
+if (!input) continue;
+
+input = input.trim().toLowerCase();
+
+if (input === "done") {
+    break;
+}
+    const number = Number(input);
+
+ if (!isNaN(number)) {
+total += number; }
+else {
+    alert("Please enter only sales totals or 'done' when done.")
+}
+    }
+
+
+let percentage;
+
+if (total === 0) {percentage = 0}
+
+else if (total > 0 && total <= 499.99) {percentage = 0.05}
+
+else if (total >= 500 && total <= 999.99)  {percentage = 0.10}
+
+else if (total >= 1000) {percentage = 0.15;}
+    
+let commission = (total * percentage)
+let earnings = (commission + total)
+
+let totalUSDformat = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"}).format(total); 
+let commissionUSDformat = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"}).format(commission); 
+let earningsUSDformat = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"}).format(earnings); 
+
+document.getElementById("output").innerHTML = `Hello <username>,<br>
+Here is your Weekly Commission Report:<br>
+Your sales total is ${totalUSDformat}, so your commission rate is ${(percentage * 100).toFixed(0)}%.<br>
+Your total commission is ${commissionUSDformat}.<br>
+Your total earnings are ${earningsUSDformat}.`;
+
+</script>   
+</body>
+</html>
