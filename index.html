@@ -8,53 +8,53 @@
     <title>Commission</title>
 </head>
 <body>
- <p id="output"></p>
+ <p id="output"></p> <!--the destination for our getElementById-->
  <script>
- let total = 0;
- let input;
+ let total = 0; // first defiine the initial value for the total, starts at 0
+ let input; // initializing the input variable
  
- while (true) {
+ while (true) { //start a boolean 'while' loop so we can set specific break conditions
 input = prompt("Enter the dollar amount for your sales a single sale at a time. Enter 'Done' when finished")
-
+// where the prompt pops up to tell the user the conditions for entering sales and how to finish. All values entered will go to a string of those values under the variable 'input'
 if (!input) continue;
-
+// if enter is pressed without anything entered, continue
 input = input.trim().toLowerCase();
-
+// all letter entries are fixed to lower case
 if (input === "done") {
-    break;
+    break; //only break the loop for input entry when the user enters 'done'
 }
     const number = Number(input);
-
- if (!isNaN(number)) {
-total += number; }
+// define variable 'number' as a function of the number concatenated from the input string.
+ if (!isNaN(number)) { // checks against errors in this concatenation. 
+total += number; } // total assignment 0 + whatever the number that was concatenated from the input string is.
 else {
-    alert("Please enter only sales totals or 'done' when done.")
+    alert("Please enter only sales totals or 'done' when done.") //if the user enters a value that is neither a number or 'done', this error appears.
 }
-    }
+    } //end of while loop structure
 
 
-let percentage;
+let percentage; // iniitalize percentage value
 
-if (total === 0) {percentage = 0}
+if (total === 0) {percentage = 0} // strictly 0 is the only condition for 0
 
-else if (total > 0 && total <= 499.99) {percentage = 0.05}
+else if (total > 0 && total <= 499.99) {percentage = 0.05} // 5% for 0.01 to 499.99
 
-else if (total >= 500 && total <= 999.99)  {percentage = 0.10}
+else if (total >= 500 && total <= 999.99)  {percentage = 0.10} // 10% for 500 to 999.99
 
-else if (total >= 1000) {percentage = 0.15;}
+else if (total >= 1000) {percentage = 0.15;} // 15% for greater than or equal to 1000
     
-let commission = (total * percentage)
-let earnings = (commission + total)
+const commission = (total * percentage) // commission defined total x percentage
+const earnings = (commission + total) // earnings defined as commission + total
 
-let totalUSDformat = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"}).format(total); 
-let commissionUSDformat = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"}).format(commission); 
-let earningsUSDformat = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"}).format(earnings); 
+const totalUSDformat = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"}).format(total); // convert these values to usd format
+const commissionUSDformat = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"}).format(commission); 
+const earningsUSDformat = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"}).format(earnings); 
 
-document.getElementById("output").innerHTML = `Hello <username>,<br>
+document.getElementById("output").innerHTML = `Hello <username>,<br> 
 Here is your Weekly Commission Report:<br>
 Your sales total is ${totalUSDformat}, so your commission rate is ${(percentage * 100).toFixed(0)}%.<br>
 Your total commission is ${commissionUSDformat}.<br>
-Your total earnings are ${earningsUSDformat}.`;
+Your total earnings are ${earningsUSDformat}.`; // broke up the statement with <br> and inserted template literals for the values we want to show for each piece of information.
 
 </script>   
 </body>
